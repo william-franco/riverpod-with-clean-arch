@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-12
+
+- Aligned with Flutter 3.50 stable / Dart ^3.14.3 (test_version baseline); JDK 25 unchanged.
+- Commit: :arrow_up: Align build toolchain and dependencies with Flutter 3.14 baseline.
+  - Bumped Gradle Wrapper to 9.9.4; upgraded Pub dependencies (including material_ui ^1.13.0).
+- Commit: :wrench: Updated Android build configuration.
+  - Use flutter.compileSdkVersion and flutter.ndkVersion in app build.gradle.kts (AGP 9.3.1, Kotlin 2.4.20).
+
+
 ## 2026-11-22
 
 - E2E Key on settings button, scrollable Error/Initial list, fullyLive and runAsync for Linux navigation.
