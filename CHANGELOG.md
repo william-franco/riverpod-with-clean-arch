@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## 2026-12-13
 
+- Aligned root `.gitignore` with the Flutter `test_version` baseline (`/coverage/`, `.widget_preview/`, and current Flutter/Dart ignore rules).
+- Commit: :memo: Aligned .gitignore with Flutter test_version baseline.
+
 - Migrated unit tests from Mockito to Mocktail; removed generated mocks, `build_runner` from the test workflow, and `*.mocks.dart` files.
 - Fixed Mocktail matchers and verification patterns where needed; validated `dart analyze` and `flutter test --coverage` across migrated suites.
 - Expanded unit tests on selected apps to improve line coverage (repositories, use cases, and models).
