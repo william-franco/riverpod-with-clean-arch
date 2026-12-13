@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-13
+
+- Migrated unit tests from Mockito to Mocktail; removed generated mocks, `build_runner` from the test workflow, and `*.mocks.dart` files.
+- Fixed Mocktail matchers and verification patterns where needed; validated `dart analyze` and `flutter test --coverage` across migrated suites.
+- Expanded unit tests on selected apps to improve line coverage (repositories, use cases, and models).
+- Commit: :test_tube: Migrated unit tests from Mockito to Mocktail and expanded coverage.
+
 ## 2026-12-12
 
 - Aligned with Flutter 3.50 stable / Dart ^3.14.3 (test_version baseline); JDK 25 unchanged.
