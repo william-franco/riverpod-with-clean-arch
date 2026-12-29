@@ -11,14 +11,18 @@ import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/
 import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/update_theme_use_case.dart';
 
 class MockStorageService extends Mock implements StorageService {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
 class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-
-
 
 void main() {
   group('SettingDataSourceImpl', () {

@@ -11,14 +11,18 @@ import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/
 import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/update_theme_use_case.dart';
 
 class MockStorageService extends Mock implements StorageService {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
 class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-
-
 
 void main() {
   group('SettingRepositoryImpl', () {
@@ -33,9 +37,7 @@ void main() {
           value: SettingModel(isDarkTheme: false),
         ),
       );
-      registerFallbackValue(
-        SuccessResult<void, SettingException>(value: null),
-      );
+      registerFallbackValue(SuccessResult<void, SettingException>(value: null));
     });
 
     setUp(() {
@@ -51,7 +53,8 @@ void main() {
       final expected = SuccessResult<SettingModel, SettingException>(
         value: SettingModel(isDarkTheme: true),
       );
-      when(() => mockSettingDataSource.readTheme()).thenAnswer((_) async => expected);
+      when(() => mockSettingDataSource.readTheme())
+          .thenAnswer((_) async => expected);
 
       final result = await repository.readTheme();
 
@@ -62,13 +65,16 @@ void main() {
     test('delegates updateTheme to data source', () async {
       final expected = SuccessResult<void, SettingException>(value: null);
       when(
-        () => mockSettingDataSource.updateTheme(isDarkTheme: any(named: 'isDarkTheme')),
+        () => mockSettingDataSource.updateTheme(
+          isDarkTheme: any(named: 'isDarkTheme'),
+        ),
       ).thenAnswer((_) async => expected);
 
       final result = await repository.updateTheme(isDarkTheme: false);
 
       expect(result, expected);
-      verify(() => mockSettingDataSource.updateTheme(isDarkTheme: false)).called(1);
+      verify(() => mockSettingDataSource.updateTheme(isDarkTheme: false))
+          .called(1);
     });
     group('openUrl', () {
       test('delegates url to urlLauncherService', () async {

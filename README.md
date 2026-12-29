@@ -41,20 +41,21 @@ flowchart TB
 
 | Technology | Version |
 |------------|---------|
-| Dart SDK | ^3.14.0 |
-| material_ui | ^1.11.0 |
+| Dart SDK | ^3.14.4 |
 | connectivity_plus | ^7.0.0 |
-| cupertino_icons | ^1.0.8 |
+| cupertino_icons | ^2.0.0 |
 | dio | ^5.11.1 |
 | flutter_riverpod | ^3.4.3 |
 | go_router | ^18.0.2 |
 | shared_preferences | ^2.5.6 |
+| url_launcher | ^6.3.3 |
+| material_ui | ^1.13.0 |
 | flutter_lints | ^6.0.0 |
 | mocktail | ^1.0.4 |
-| Gradle | 9.5.0 |
+| Gradle | 9.9.4 |
 | Android Gradle Plugin | 9.3.1 |
 | Kotlin | 2.4.20 |
-| NDK | 30.0.16248370 |
+| NDK | 28.2.13676358 |
 | compileSdk / targetSdk | 36 |
 | minSdk | 29 |
 | JVM | 25 |

@@ -14,17 +14,24 @@ import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/
 import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/update_theme_use_case.dart';
 
 class MockConnectionService extends Mock implements ConnectionService {}
+
 class MockHttpService extends Mock implements HttpService {}
+
 class MockStorageService extends Mock implements StorageService {}
+
 class MockUserDataSource extends Mock implements UserDataSource {}
+
 class MockUserRepository extends Mock implements UserRepository {}
+
 class MockGetAllUsersUseCase extends Mock implements GetAllUsersUseCase {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
-
-
 
 void main() {
   group('UserDataSourceImpl', () {
@@ -65,7 +72,8 @@ void main() {
     });
 
     test('returns SuccessResult when connected and API returns 200', () async {
-      when(() => mockConnectionService.checkConnection()).thenAnswer((_) async {});
+      when(() => mockConnectionService.checkConnection())
+          .thenAnswer((_) async {});
       when(() => mockConnectionService.isConnected).thenReturn(true);
       when(() => mockHttpService.getData(path: any(named: 'path'))).thenAnswer(
         (_) async => (statusCode: 200, data: tUserJson, error: null),
@@ -84,7 +92,8 @@ void main() {
     });
 
     test('returns ErrorResult when device is not connected', () async {
-      when(() => mockConnectionService.checkConnection()).thenAnswer((_) async {});
+      when(() => mockConnectionService.checkConnection())
+          .thenAnswer((_) async {});
       when(() => mockConnectionService.isConnected).thenReturn(false);
 
       final result = await dataSource.findAllUsers();
@@ -93,7 +102,8 @@ void main() {
     });
 
     test('returns ErrorResult when API fails', () async {
-      when(() => mockConnectionService.checkConnection()).thenAnswer((_) async {});
+      when(() => mockConnectionService.checkConnection())
+          .thenAnswer((_) async {});
       when(() => mockConnectionService.isConnected).thenReturn(true);
       when(() => mockHttpService.getData(path: any(named: 'path'))).thenAnswer(
         (_) async => (statusCode: 500, data: null, error: 'Server error'),

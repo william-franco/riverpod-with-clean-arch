@@ -10,14 +10,18 @@ import 'package:riverpod_with_clean_arch/src/common/services/storage_service.dar
 import 'package:riverpod_with_clean_arch/src/common/services/url_launcher_service.dart';
 
 class MockStorageService extends Mock implements StorageService {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
 class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-
-
 
 void main() {
   group('SettingViewModelImpl', () {
@@ -38,9 +42,7 @@ void main() {
           error: SettingException('dummy'),
         ),
       );
-      registerFallbackValue(
-        SuccessResult<void, SettingException>(value: null),
-      );
+      registerFallbackValue(SuccessResult<void, SettingException>(value: null));
       registerFallbackValue(
         ErrorResult<void, SettingException>(error: SettingException('dummy')),
       );
@@ -95,8 +97,11 @@ void main() {
     test(
       'changeTheme emits LoadingState then SuccessState on success',
       () async {
-        when(() => mockUpdateThemeUseCase.call(isDarkTheme: any(named: 'isDarkTheme')))
-            .thenAnswer((_) async => SuccessResult(value: null));
+        when(
+          () => mockUpdateThemeUseCase.call(
+            isDarkTheme: any(named: 'isDarkTheme'),
+          ),
+        ).thenAnswer((_) async => SuccessResult(value: null));
 
         final states = <SettingsState>[];
         viewModel.addListener(() => states.add(viewModel.state));

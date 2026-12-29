@@ -8,14 +8,18 @@ import 'package:riverpod_with_clean_arch/src/common/services/storage_service.dar
 import 'package:riverpod_with_clean_arch/src/common/services/url_launcher_service.dart';
 
 class MockStorageService extends Mock implements StorageService {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
 class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-
-
 
 void main() {
   group('ReadThemeUseCaseImpl', () {
@@ -28,9 +32,7 @@ void main() {
           value: SettingModel(isDarkTheme: false),
         ),
       );
-      registerFallbackValue(
-        SuccessResult<void, SettingException>(value: null),
-      );
+      registerFallbackValue(SuccessResult<void, SettingException>(value: null));
     });
 
     setUp(() {
@@ -42,7 +44,8 @@ void main() {
       final expected = SuccessResult<SettingModel, SettingException>(
         value: SettingModel(isDarkTheme: false),
       );
-      when(() => mockSettingRepository.readTheme()).thenAnswer((_) async => expected);
+      when(() => mockSettingRepository.readTheme())
+          .thenAnswer((_) async => expected);
 
       final result = await useCase.call();
 
@@ -65,13 +68,16 @@ void main() {
     test('delegates call to repository', () async {
       final expected = SuccessResult<void, SettingException>(value: null);
       when(
-        () => mockSettingRepository.updateTheme(isDarkTheme: any(named: 'isDarkTheme')),
+        () => mockSettingRepository.updateTheme(
+          isDarkTheme: any(named: 'isDarkTheme'),
+        ),
       ).thenAnswer((_) async => expected);
 
       final result = await useCase.call(isDarkTheme: true);
 
       expect(result, expected);
-      verify(() => mockSettingRepository.updateTheme(isDarkTheme: true)).called(1);
+      verify(() => mockSettingRepository.updateTheme(isDarkTheme: true))
+          .called(1);
     });
   });
 }

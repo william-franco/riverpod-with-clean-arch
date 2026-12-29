@@ -14,17 +14,24 @@ import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/
 import 'package:riverpod_with_clean_arch/src/features/settings/domain/use_cases/update_theme_use_case.dart';
 
 class MockConnectionService extends Mock implements ConnectionService {}
+
 class MockHttpService extends Mock implements HttpService {}
+
 class MockStorageService extends Mock implements StorageService {}
+
 class MockUserDataSource extends Mock implements UserDataSource {}
+
 class MockUserRepository extends Mock implements UserRepository {}
+
 class MockGetAllUsersUseCase extends Mock implements GetAllUsersUseCase {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
-
-
 
 void main() {
   group('UserRepositoryImpl', () {
@@ -44,7 +51,8 @@ void main() {
 
     test('delegates findAllUsers to data source', () async {
       final expected = SuccessResult<List<UserModel>, UserException>(value: []);
-      when(() => mockUserDataSource.findAllUsers()).thenAnswer((_) async => expected);
+      when(() => mockUserDataSource.findAllUsers())
+          .thenAnswer((_) async => expected);
 
       final result = await repository.findAllUsers();
 
